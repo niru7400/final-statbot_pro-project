@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StatBot Pro</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b0f14;
+    color: white;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #111827;
+    padding: 20px;
+} 
+
+
+.sidebar h2 {
+    text-align: center;
+}
+
+.menu a {
+    display: block;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: cyan;
+    color: black;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+    padding: 15px 25px;
+    background: #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile {
+    background: cyan;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+/* Content */
+.content {
+    display: flex;
+    flex: 1;
+}
+
+/* Left panel */
+.left {
+    width: 300px;
+    padding: 20px;
+    border-right: 1px solid #222;
+}
+
+/* Right chat */
+.right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* Upload */
+.upload-box {
+    border: 2px dashed cyan;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.file-name {
+    color: lightgreen;
+    font-size: 14px;
+}
+
+/* Chat */
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    max-width: 70%;
+}
+
+.user {
+    background: cyan;
+    color: black;
+    align-self: flex-end;
+}
+
+.bot {
+    background: #1f2937;
+}
+
+/* Input */
+.chat-input {
+    display: flex;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: cyan;
+}
+
+/* Graph */
+.graph-card {
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+}
+</style>
+
+<script>
+function showFileName(input) {
+    if (input.files.length > 0) {
+        document.getElementById("file-name").innerText = input.files[0].name;
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>🚀 StatBot</h2>
+    <div class="menu">
+        <a href="#">🏠 Dashboard</a>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <h3>🤖 AI Data Assistant</h3>
+        <div class="profile">Active</div>
+    </div>
+
+    <div class="content">
+
+        <!-- LEFT PANEL -->
+        <div class="left">
+            <h3>📂 Upload CSV</h3>
+
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                
+                <div class="upload-box" onclick="document.getElementById('file-input').click()">
+                    Click to Upload
+                </div>
+
+                <input type="file" name="file" id="file-input" hidden onchange="showFileName(this)" required>
+
+                <p id="file-name" class="file-name">
+                    {% if filename %}
+                        {{ filename }}
+                    {% else %}
+                        No file selected
+                    {% endif %}
+                </p>
+
+                <button type="submit">Upload</button>
+            </form>
+
+            {% if msg %}
+                <p style="color:cyan;">{{ msg }}</p>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT CHAT -->
+        <div class="right">
+
+            <div class="chat-box">
+
+                {% if result %}
+                    <div class="message user">
+                        {{ request.query_params.get('q') }}
+                    </div>
+
+                    <div class="message bot">
+                        {{ result }}
+                    </div>
+                {% endif %}
+
+                {% if image %}
+                <div class="graph-card">
+                    <img src="/{{ image }}">
+                </div>
+                {% endif %}
+
+            </div>
+
+            <form action="/ask" method="get" class="chat-input">
+                <input type="text" name="q" placeholder="Ask your data..." required>
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+region,product,sales,profit,month,customer_type
+North,Phone,200,50,Jan,Regular
+South,Laptop,300,80,Jan,Premium
+East,Tablet,150,40,Jan,Regular
+West,Phone,400,120,Jan,Premium
+North,Laptop,250,70,Feb,Regular
+South,Tablet,180,50,Feb,Premium
+East,Phone,220,60,Feb,Regular
+West,Laptop,350,100,Feb,Premium
+North,Tablet,130,30,Mar,Regular
+South,Phone,270,75,Mar,Premium
+East,Laptop,320,90,Mar,Regular
+West,Tablet,21000,55,Mar,Premium 
